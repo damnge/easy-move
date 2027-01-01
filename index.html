@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -22,14 +22,14 @@
   <meta name="keywords" content="residence permit Poland, work permit Poland, legalisation Poland, immigration agency Kraków, karta pobytu, zezwolenie na pracę, cudzoziemcy Polska, easy move" />
   <meta name="author" content="Easy Move" />
   <meta name="robots" content="index, follow" />
-  <link rel="canonical" id="canonical" href="https://www.easy-move.pl/" />
-  <link rel="alternate" hreflang="pl" href="https://www.easy-move.pl/" />
+  <link rel="canonical" id="canonical" href="https://www.easy-move.pl/en" />
+  <link rel="alternate" hreflang="pl" href="https://www.easy-move.pl/pl" />
   <link rel="alternate" hreflang="en" href="https://www.easy-move.pl/en" />
-  <link rel="alternate" hreflang="x-default" href="https://www.easy-move.pl/" />
+  <link rel="alternate" hreflang="x-default" href="https://www.easy-move.pl/en" />
 
   <!-- Open Graph (Facebook, LinkedIn) -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.easy-move.pl/" />
+  <meta property="og:url" content="https://www.easy-move.pl/en" />
   <meta property="og:title" content="Easy Move – Residence &amp; Work Legalisation in Poland" />
   <meta property="og:description" content="We help foreigners through the entire legalisation process — from the first conversation to document collection. Kraków and all of Poland." />
   <meta property="og:image" content="https://www.easy-move.pl/img/easymoveogold.png" />
@@ -2163,7 +2163,7 @@
         </a>
       </div>
     </div>
-    <div class="footer-copy">© 2026 Easy Move · Kraków</div>
+    <div class="footer-copy">© <span id="year">2027</span> Easy Move · Kraków</div>
   </div>
 </footer>
 
@@ -2213,10 +2213,10 @@
      Single source of truth per element.
      No duplicate DOM nodes. No CSS display hacks.     */
 
-  /* URL routing: /  = Polish,  /en = English */
+  /* URL routing: /en = English (default, / redirects here), /pl = Polish */
   const LANG_META = {
     pl: {
-      path: '/',
+      path: '/pl',
       title: 'Easy Move – Legalizacja pobytu i pracy w Polsce | Kraków',
       desc: 'Easy Move pomaga cudzoziemcom w legalizacji pobytu i zatrudnienia w Polsce — od pierwszej rozmowy po odbiór dokumentów. Kraków i cała Polska.'
     },
@@ -2226,7 +2226,7 @@
       desc: 'Easy Move helps foreigners navigate residence and work legalisation in Poland — from the first conversation to document collection. Based in Kraków, serving all of Poland.'
     }
   };
-  const langFromPath = () => /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'pl';
+  const langFromPath = () => /^\/pl(\/|$)/.test(location.pathname) ? 'pl' : 'en';
 
   let currentLang = langFromPath();
   // Guard: DOMContentLoaded may have already fired by the time this script runs
@@ -2279,6 +2279,8 @@
     const sel = document.getElementById('svc-select');
     if (sel) sel.dispatchEvent(new Event('change'));
   }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ── Nav scroll border ────────────────────────── */
   window.addEventListener('scroll', () => {
@@ -2523,7 +2525,7 @@
     payload.append('form-name', 'contact');
     new FormData(form).forEach((val, key) => payload.append(key, val));
 
-    fetch('/', {
+    fetch('/index.html', {
       method: 'POST',
       headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: payload.toString()

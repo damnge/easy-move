@@ -19,7 +19,13 @@
   [headers.values]
     Cache-Control = "public, max-age=0, must-revalidate"
 
-# Language routing: / = Polish, /en = English (same file, JS picks language from URL)
+# Language routing: /en = English (default), /pl = Polish — same file, JS picks language from URL
+[[redirects]]
+  from = "/"
+  to = "/en"
+  status = 302
+  force = true
+
 [[redirects]]
   from = "/eng"
   to = "/en"
@@ -27,5 +33,10 @@
 
 [[redirects]]
   from = "/en"
+  to = "/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/pl"
   to = "/index.html"
   status = 200
