@@ -117,6 +117,7 @@
     }
 
     html { scroll-behavior: smooth; }
+    [tabindex="-1"]:focus { outline: none; }
     body  { font-family: var(--sans); color: var(--ink); background: var(--stone); line-height: 1.6; -webkit-font-smoothing: antialiased; }
     a     { text-decoration: none; color: inherit; }
     ul    { list-style: none; }
@@ -2249,7 +2250,7 @@
     const c = document.getElementById('canonical');
     if (c) c.setAttribute('href', 'https://www.easy-move.pl' + meta.path);
     if (updateUrl && location.pathname !== meta.path) {
-      history.pushState({ lang }, '', meta.path + location.hash);
+      history.pushState({ lang }, '', meta.path);
     }
 
     document.getElementById('btn-pl').classList.toggle('active', lang === 'pl');
@@ -2281,6 +2282,26 @@
   }
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ── In-page links: smooth scroll without #hash in the URL ── */
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    // keep keyboard / screen-reader focus in sync (skip link etc.)
+    if (!target.hasAttribute('tabindex') && !/^(A|BUTTON|INPUT|SELECT|TEXTAREA)$/.test(target.tagName)) {
+      target.setAttribute('tabindex', '-1');
+    }
+    target.focus({ preventScroll: true });
+  });
+  // Arrived with a #hash (old link)? Let the browser jump there, then clean the URL.
+  if (location.hash) {
+    window.addEventListener('load', () => history.replaceState(history.state, '', location.pathname + location.search));
+  }
 
   /* ── Nav scroll border ────────────────────────── */
   window.addEventListener('scroll', () => {
